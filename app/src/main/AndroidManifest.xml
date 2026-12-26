@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-feature android:name="android.software.leanback" android:required="false" />
+    <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+
+    <!-- Both are used only after the TV's owner switches them on in Scene and Type's own settings (see Weather.java).
+         INTERNET: the weather call to Open-Meteo, the app's one outbound request.
+         Location: the Wi-Fi network's name (Android hides it without fine location) and the weather place.
+         The location dialog is the system's own, shown when Location is switched on. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Lets the hold-OK menu open Android's own "uninstall this app?" screen; the person answers there. -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- Package visibility: the TV apps shown as tiles, the settings pages and the input player. -->
+    <queries>
+        <!-- The Google account list, for linking a profile. -->
+        <package android:name="com.google.android.gms" />
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+        </intent>
+        <!-- Installed apps that have only an ordinary (phone-style) entry. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.settings.WIFI_SETTINGS" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:mimeType="vnd.android.cursor.item/channel" />
+        </intent>
+        <!-- HomeKeyService looks up the stock launcher's home activity. -->
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.HOME" />
+        </intent>
+    </queries>
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/ic_launcher"
+        android:banner="@drawable/banner"
+        android:theme="@style/Theme.SceneType"
+        android:allowBackup="false">
+
+        <!-- MAIN with LEANBACK_LAUNCHER and LAUNCHER only. Never HOME: the stock launcher stays the TV's registered home app. -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode"
+            android:screenOrientation="landscape">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LEANBACK_LAUNCHER" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Real titles for the "Continue on" panel. The system binds this only after the TV's owner has
+             allowed notification access for this app; until then it never runs. It reads media sessions
+             (what is playing) and, of a notification, its title and package only, kept in memory for the
+             notice line and the system update chip. See MediaWatchService. -->
+        <service
+            android:name=".MediaWatchService"
+            android:label="@string/media_watch_label"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <!-- Scene and Type as the TV's home screen. Android binds this only while it is on the enabled accessibility
+             services list, which only tools/home-button-on.sh (or the TV's owner in Settings) puts it on;
+             installed, it is off and never runs. See HomeKeyService. -->
+        <service
+            android:name=".HomeKeyService"
+            android:label="@string/home_key_name"
+            android:exported="true"
+            android:directBootAware="true"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/home_key_service" />
+        </service>
+    </application>
+</manifest>

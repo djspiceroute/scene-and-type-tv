@@ -1,0 +1,23 @@
+plugins {
+    id 'com.android.application'
+}
+
+// Scene & Type: a wallpaper-first, type-only home screen for Android TV, installed as an ordinary app.
+// It never declares the HOME category; the Home button is handled by an accessibility helper that is off by default.
+android {
+    namespace 'io.github.djspiceroute.sceneandtype'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'io.github.djspiceroute.sceneandtype'
+        minSdk 26
+        targetSdk 34
+        versionCode 1
+        versionName '0.1'
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

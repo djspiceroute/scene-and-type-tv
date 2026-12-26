@@ -1,0 +1,217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Scene &amp; Type</string>
+    <string name="hint">Up and Down choose. OK opens. Hold OK for options.</string>
+    <string name="inputs">Inputs</string>
+    <string name="wifi">Wi-Fi</string>
+    <string name="settings">TV settings</string>
+    <string name="options">Home settings</string>
+    <string name="wallpaper">Wallpaper</string>
+    <string name="no_inputs">No inputs found</string>
+    <string name="not_available">Not available on this TV</string>
+    <string name="last_opened">Last opened %1$s</string>
+    <string name="just_now">just now</string>
+    <string name="continue_on">Continue on %1$s</string>
+    <string name="recent_placeholder">Recently played will appear here</string>
+    <string name="opened_ago">Opened %1$s</string>
+    <string name="ok_opens">OK opens</string>
+    <string name="who_is_watching">Who is watching?</string>
+    <plurals name="pinned_apps">
+        <item quantity="one">%d pinned app</item>
+        <item quantity="other">%d pinned apps</item>
+    </plurals>
+    <string name="good_morning">Good morning</string>
+    <string name="good_afternoon">Good afternoon</string>
+    <string name="good_evening">Good evening</string>
+    <string name="good_night">Good night</string>
+    <string name="move_up">Move up</string>
+    <string name="move_down">Move down</string>
+    <string name="hide_for_profile">Hide for this profile</string>
+    <string name="show_for_profile">Show for this profile</string>
+    <string name="in_recently_played">Show in Recently played: %1$s</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
+    <string name="clear_recently_played">Clear recently played</string>
+    <string name="app_info">App info</string>
+    <string name="uninstall">Uninstall</string>
+    <string name="no_uninstall_screen">The uninstall screen did not open. Opening App info instead.</string>
+    <string name="no_app_info">This TV did not open the app\'s details page.</string>
+    <string name="show_hidden_apps">Show hidden apps</string>
+    <string name="hide_hidden_apps">Hide hidden apps</string>
+    <string name="hidden_name">%1$s · hidden</string>
+    <string name="options_title">Home settings</string>
+    <string name="opt_internet">Internet features: %1$s</string>
+    <string name="opt_location">Location: %1$s</string>
+    <string name="opt_place">Weather place: %1$s</string>
+    <string name="opt_festivals">Festival looks: %1$s</string>
+    <string name="opt_preview">Preview festival: %1$s</string>
+    <string name="tv_position">TV\'s position</string>
+    <string name="place_auto">%1$s · auto</string>
+    <string name="location_denied">Location was not allowed</string>
+    <string name="wifi_named">Wi-Fi · %1$s</string>
+    <string name="fest_new_year">New Year</string>
+    <string name="greet_new_year">Happy New Year</string>
+    <string name="fest_lohri">Lohri</string>
+    <string name="greet_lohri">Happy Lohri</string>
+    <string name="fest_sankranti">Sankranti</string>
+    <string name="greet_sankranti">Happy Sankranti</string>
+    <string name="fest_republic">Republic Day</string>
+    <string name="greet_republic">Happy Republic Day</string>
+    <string name="fest_holi">Holi</string>
+    <string name="greet_holi">Happy Holi</string>
+    <string name="fest_eid">Eid al-Fitr</string>
+    <string name="greet_eid">Eid Mubarak</string>
+    <string name="fest_ugadi">Ugadi</string>
+    <string name="greet_ugadi">Happy Ugadi</string>
+    <string name="fest_independence">Independence Day</string>
+    <string name="greet_independence">Happy Independence Day</string>
+    <string name="fest_rakhi">Raksha Bandhan</string>
+    <string name="greet_rakhi">Happy Raksha Bandhan</string>
+    <string name="fest_janmashtami">Janmashtami</string>
+    <string name="greet_janmashtami">Happy Janmashtami</string>
+    <string name="fest_ganesh">Ganesh Chaturthi</string>
+    <string name="greet_ganesh">Happy Ganesh Chaturthi</string>
+    <string name="fest_dussehra">Dussehra</string>
+    <string name="greet_dussehra">Happy Dussehra</string>
+    <string name="fest_diwali">Diwali</string>
+    <string name="greet_diwali">Happy Diwali</string>
+    <string name="fest_gurpurab">Guru Nanak Jayanti</string>
+    <string name="greet_gurpurab">Happy Gurpurab</string>
+    <string name="fest_rajyotsava">Karnataka Rajyotsava</string>
+    <string name="greet_rajyotsava">Happy Rajyotsava</string>
+    <string name="fest_christmas">Christmas</string>
+    <string name="greet_christmas">Merry Christmas</string>
+    <string name="media_watch_label">Scene &amp; Type recently played</string>
+    <string-array name="wallpaper_captions">
+        <item>Ridgelines · Dawn</item>
+        <item>Ridgelines · Blue hour</item>
+        <item>Ridgelines · Dusk</item>
+        <item>Ridgelines · Moonlit night</item>
+        <item>Morning fog, New Zealand · Michal Klajban · CC BY-SA 4.0</item>
+        <item>Tokyo Tower, Minato · David Kernan · CC BY 4.0</item>
+        <item>Saturn from Cassini · NASA/JPL-Caltech/SSI · public domain</item>
+        <item>Gurudongmar Lake, Sikkim · Yoghya, UnpetitproleX · CC BY-SA 4.0</item>
+        <item>Mumbai skyline · Cididity Hat · CC BY-SA 3.0</item>
+        <item>Cosmic Cliffs, Carina · NASA, ESA, CSA, STScI · public domain</item>
+        <item>Dune 45, Namibia · Giles Laurent · CC BY-SA 4.0</item>
+        <item>Marina Bay, Singapore · Basile Morin · CC BY-SA 4.0</item>
+        <item>Milky Way, Estonia · Kristian Pikner · CC BY-SA 4.0</item>
+        <item>Lake Sylvester, New Zealand · Michal Klajban · CC BY-SA 4.0</item>
+        <item>Lower Manhattan · King of Hearts · CC BY-SA 4.0</item>
+        <item>Sombrero Galaxy · NASA/ESA, Hubble Heritage Team · public domain</item>
+        <item>Mount Shasta, California · Radomianin · CC BY-SA 4.0</item>
+        <item>Québec City · Wilfredo Rodríguez · CC BY-SA 4.0</item>
+        <item>Carina Nebula · NASA, ESA, N. Smith, Hubble Heritage Team · public domain</item>
+        <item>Kerala backwaters · Vyacheslav Argenberg · CC BY 4.0</item>
+        <item>Rocinha, Rio de Janeiro · Chensiyuan · CC BY-SA 3.0</item>
+        <item>Galaxy NGC 1300 · NASA/ESA, Hubble Heritage Team · public domain</item>
+        <item>Northern lights, Mývatn, Iceland · Giles Laurent · CC BY-SA 4.0</item>
+        <item>New York at night · Paulo Barcellos Jr. · CC BY-SA 2.0</item>
+    </string-array>
+    <string name="home_key_name">Scene &amp; Type home button</string>
+    <string name="home_key_description">Opens Scene &amp; Type when Home is pressed on the remote, and in place of the Google TV home screen. It reads nothing on screen.</string>
+    <string name="opt_rotate">Wallpaper changes: %1$s</string>
+    <string name="opt_showing">Showing: %1$s</string>
+    <string-array name="rotate_names">
+        <item>every hour</item>
+        <item>every 3 hours</item>
+        <item>every 6 hours</item>
+        <item>once a day</item>
+        <item>only when I change it</item>
+    </string-array>
+    <string name="credit_diwali">Diwali lamps · Pinakpani · CC BY-SA 4.0</string>
+    <string name="credit_new_year">New Year\'s Eve fireworks · Andreas Weith · CC BY-SA 4.0</string>
+    <string name="credit_christmas">Christmas lights · Dietmar Rabich · CC BY-SA 4.0</string>
+    <string name="credit_new_year_2">Fireworks, Ponte Vecchio · Martin Falbisoner · CC BY-SA 3.0</string>
+    <string name="credit_diwali_2">Rangoli · Yamireddy · CC BY-SA 4.0</string>
+    <string name="credit_navratri">Goddess Durga, north Kolkata · Subhrajyoti07 · CC BY-SA 4.0</string>
+    <string name="credit_new_year_3">New Year fireworks, London · Darius Smalskys · CC BY-SA 3.0</string>
+    <string name="credit_holi">Festival of colours · Azimronnie · CC BY-SA 4.0</string>
+    <string name="credit_lohri">Lohri bonfire · Satish Krishnamurthy · CC BY 2.0</string>
+    <string name="credit_rajyotsava">Vidhana Soudha at night · Sai23ganesh · CC BY-SA 4.0</string>
+    <string name="profile_name">Profile name: %1$s</string>
+    <string name="profile_name_none">none</string>
+    <string name="profile_name_title">Name shown on the home screen</string>
+    <string name="save">Save</string>
+    <string name="cancel">Cancel</string>
+    <string name="opt_set">Wallpaper set: %1$s</string>
+    <string name="opt_credits">Photo credits</string>
+    <string-array name="option_groups">
+        <item>Wallpaper</item>
+        <item>Weather and internet</item>
+        <item>Profile</item>
+        <item>TV</item>
+    </string-array>
+    <string name="sum_festivals">festival looks %1$s</string>
+    <string name="sum_no_name">No name</string>
+    <string name="sum_linked">Google account linked</string>
+    <string name="sum_not_linked">no account linked</string>
+    <string name="sum_double">Double-press Home %1$s</string>
+    <string name="one_festival_picture">Only one picture for today\'s festival</string>
+    <string name="festival_picture">%1$s · picture %2$d of %3$d</string>
+    <string name="row_next_wallpaper">Change wallpaper now</string>
+    <string name="row_set">Wallpaper set</string>
+    <string name="row_rotate">Changes</string>
+    <string name="row_festivals">Festival looks</string>
+    <string name="row_preview">Preview a festival</string>
+    <string name="row_internet">Internet features</string>
+    <string name="row_location">Location</string>
+    <string name="row_place">Weather place</string>
+    <string name="row_name">Profile name</string>
+    <string name="row_double">Double-press Home</string>
+    <string name="row_double_note">Goes back to the last app</string>
+    <string name="row_notices">Notifications on Home</string>
+    <string name="row_music">Music control</string>
+    <string name="row_space">Free space</string>
+    <string name="row_space_note">Memory %1$s</string>
+    <string name="gb_free">%1$.1f GB free</string>
+    <string name="gb_of">%1$.1f of %2$.1f GB free</string>
+    <string name="system_update">System update</string>
+    <string name="now_playing">Now playing</string>
+    <string name="paused">Paused</string>
+    <string name="opt_double_home">Double-press Home, back to last app: %1$s</string>
+    <string name="credits_title">Photo credits %1$d of %2$d</string>
+    <string name="credits_next">Next page</string>
+    <string-array name="set_names">
+        <item>Photos</item>
+        <item>Drawn</item>
+        <item>Both</item>
+    </string-array>
+    <string-array name="photo_credits">
+        <item>Morning fog, New Zealand · Michal Klajban · CC BY-SA 4.0</item>
+        <item>Tokyo Tower, Minato · David Kernan · CC BY 4.0</item>
+        <item>Saturn from Cassini · NASA/JPL-Caltech/SSI · public domain</item>
+        <item>Gurudongmar Lake, Sikkim · Yoghya, UnpetitproleX · CC BY-SA 4.0</item>
+        <item>Mumbai skyline · Cididity Hat · CC BY-SA 3.0</item>
+        <item>Cosmic Cliffs, Carina · NASA, ESA, CSA, STScI · public domain</item>
+        <item>Dune 45, Namibia · Giles Laurent · CC BY-SA 4.0</item>
+        <item>Marina Bay, Singapore · Basile Morin · CC BY-SA 4.0</item>
+        <item>Milky Way, Estonia · Kristian Pikner · CC BY-SA 4.0</item>
+        <item>Lake Sylvester, New Zealand · Michal Klajban · CC BY-SA 4.0</item>
+        <item>Lower Manhattan · King of Hearts · CC BY-SA 4.0</item>
+        <item>Sombrero Galaxy · NASA/ESA, Hubble Heritage Team · public domain</item>
+        <item>Mount Shasta, California · Radomianin · CC BY-SA 4.0</item>
+        <item>Québec City · Wilfredo Rodríguez · CC BY-SA 4.0</item>
+        <item>Carina Nebula · NASA, ESA, N. Smith, Hubble Heritage Team · public domain</item>
+        <item>Kerala backwaters · Vyacheslav Argenberg · CC BY 4.0</item>
+        <item>Rocinha, Rio de Janeiro · Chensiyuan · CC BY-SA 3.0</item>
+        <item>Galaxy NGC 1300 · NASA/ESA, Hubble Heritage Team · public domain</item>
+        <item>Northern lights, Mývatn, Iceland · Giles Laurent · CC BY-SA 4.0</item>
+        <item>New York at night · Paulo Barcellos Jr. · CC BY-SA 2.0</item>
+        <item>Diwali lamps · Pinakpani · CC BY-SA 4.0</item>
+        <item>Rangoli · Yamireddy · CC BY-SA 4.0</item>
+        <item>New Year\'s Eve fireworks · Andreas Weith · CC BY-SA 4.0</item>
+        <item>Fireworks, Ponte Vecchio · Martin Falbisoner · CC BY-SA 3.0</item>
+        <item>Christmas lights · Dietmar Rabich · CC BY-SA 4.0</item>
+        <item>Goddess Durga, north Kolkata · Subhrajyoti07 · CC BY-SA 4.0</item>
+        <item>New Year fireworks, London · Darius Smalskys · CC BY-SA 3.0</item>
+        <item>Festival of colours · Azimronnie · CC BY-SA 4.0</item>
+        <item>Lohri bonfire · Satish Krishnamurthy · CC BY 2.0</item>
+        <item>Vidhana Soudha at night · Sai23ganesh · CC BY-SA 4.0</item>
+    </string-array>
+    <string name="account_link">Link a Google account</string>
+    <string name="account_unlink">Unlink %1$s</string>
+    <string name="account_unlink_sure">Press OK again to unlink %1$s</string>
+    <string name="profile_full">Six profiles is the most this home screen keeps.</string>
+    <string name="profile_no_chooser">The account list did not open on this TV. Use Profile name below to set the name.</string>
+</resources>
