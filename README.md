@@ -11,9 +11,11 @@ list of names. No icon grid, no ads, no recommendation rows, no tracking.
 | ![Photo credits panel](docs/screenshots/photo-credits.jpg) | ![Music control](docs/screenshots/music.jpg)<br>![Wallpaper settings](docs/screenshots/settings-wallpaper.jpg) |
 | ![Wallpaper settings, continued: TV options](docs/screenshots/settings-tv.jpg) | |
 
-> **Status:** a personal hobby project, shared as is. It has been built for and tested on **one TV only**:
-> a Sony BRAVIA 4K (VH21 platform, India model) on Android 12 / Google TV. It may work on other Android TVs
-> (Android 8 or later); it may also not. Read [Before you install](#before-you-install) first.
+> **Status:** a personal hobby project, shared as is. It was built for and used daily on **one TV only**:
+> a Sony BRAVIA 4K (VH21 platform, India model) on Android 12 / Google TV. That testing was done on the
+> author's private build of the same code. This public copy (renamed package, fewer photos) compiles and is
+> signed, but **has not itself been installed on a TV yet**. It may work on other Android TVs (Android 8 or
+> later); it may also not. Read [Before you install](#before-you-install) first.
 
 ## What it does
 
@@ -63,7 +65,8 @@ This replaces what the Home button does on your TV. It is designed to be easy to
   Wi-Fi credentials. Removing system apps is not part of this project.
 - **Built-in safety net:** if Scene & Type fails to start twice in a row, the helper steps aside and the Home
   button opens the stock home screen again, until Scene & Type is opened from its tile and stays up.
-- **Not tested here:** TVs other than the one above, Android 13 and 14, non-Sony remotes' app buttons, a full
+- **Not tested here:** this public copy on any TV (see Status above), the two `tools/home-button-*.sh`
+  scripts, TVs other than the one above, Android 13 and 14, non-Sony remotes' app buttons, a full
   power-off and power-on with the helper enabled (sleep and wake is tested), and the two-failure safety net
   outside of deliberate tests.
 
