@@ -60,7 +60,7 @@
   rotating every hour, 3 hours, 6 hours, daily or never. Each photo's credit is shown in the app.
 - **Type, not tiles.** Your apps are a list of names. Up and Down choose, OK opens, hold OK for a menu:
   move, hide, app info, uninstall, and whether the app shows under Recently played.
-- **Top bar.** Profile, Inputs (HDMI devices by name), Wi-Fi, TV settings, Wallpaper, Home settings.
+- **Top bar.** Profile, Inputs (HDMI devices by name), Wi-Fi, TV settings, Home settings.
 - **Clock, date and weather** in one corner. Weather is optional and off by default.
 - **Recently played**, built on the TV itself from which apps you open and, if you allow it, what they report
   as playing.
