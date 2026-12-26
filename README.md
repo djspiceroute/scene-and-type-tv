@@ -1,15 +1,52 @@
-# Scene & Type
+<p align="center">
+  <img src="docs/logo.png" width="128" height="128" alt="Scene &amp; Type icon: three lines of a list, the middle one in focus">
+</p>
 
-A quiet home screen for Android TV and Google TV: one full-screen photograph, a clock, and your apps as a plain
-list of names. No icon grid, no ads, no recommendation rows, no tracking.
+<h1 align="center">Scene &amp; Type</h1>
 
-![Home screen: a dune at sunrise, the clock, and the app list in thin type](docs/screenshots/home.jpg)
+<p align="center">
+  <b>A quiet home screen for Android TV and Google TV.</b><br>
+  One full-screen photograph, a clock, and your apps as a plain list of names.<br>
+  No icon grid, no ads, no recommendation rows, no tracking.
+</p>
 
-| | |
-|---|---|
-| ![Top bar focused over a city at dusk](docs/screenshots/home-city.jpg) | ![A festival day: greeting and wallpaper change](docs/screenshots/festival.jpg) |
-| ![Photo credits panel](docs/screenshots/photo-credits.jpg) | ![Music control](docs/screenshots/music.jpg)<br>![Wallpaper settings](docs/screenshots/settings-wallpaper.jpg) |
-| ![Wallpaper settings, continued: TV options](docs/screenshots/settings-tv.jpg) | |
+<p align="center">
+  <img src="docs/badges/platform.svg" height="22" alt="Platform: Android TV and Google TV">
+  <img src="docs/badges/android.svg" height="22" alt="Android: 8.0+">
+  <img src="docs/badges/java.svg" height="22" alt="Java: Android SDK 34">
+  <img src="docs/badges/dependencies.svg" height="22" alt="dependencies: 0">
+  <img src="docs/badges/ads.svg" height="22" alt="ads &amp; trackers: none">
+  <img src="docs/badges/licence.svg" height="22" alt="licence: MIT">
+</p>
+
+<p align="center">
+  <a href="#what-it-does">What it does</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="#before-you-install">Before you install</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#remote">Remote</a> ·
+  <a href="#india-focused-defaults">India-focused defaults</a> ·
+  <a href="#credits-and-licence">Credits and licence</a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/home.jpg" alt="Home screen: a dune at sunrise, the clock, and the app list in thin type">
+</p>
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/home-city.jpg" alt="Top bar focused over a city at dusk"><br><sub>Any wallpaper, same layout</sub></td>
+    <td width="50%"><img src="docs/screenshots/festival.jpg" alt="A festival day: greeting and wallpaper change"><br><sub>Festival days change the greeting and the picture</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/photo-credits.jpg" alt="Photo credits panel"><br><sub>Every photo is credited in the app</sub></td>
+    <td><img src="docs/screenshots/music.jpg" alt="Music control"><br><sub>Music control for music apps</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/settings-wallpaper.jpg" alt="Wallpaper settings"><br><sub>Wallpaper settings</sub></td>
+    <td><img src="docs/screenshots/settings-tv.jpg" alt="TV settings"><br><sub>TV settings</sub></td>
+  </tr>
+</table>
 
 > **Status:** a personal hobby project, shared as is. It was built for and tested on **one TV only**:
 > a Sony BRAVIA 4K (VH21 platform, India model) on Android 12 / Google TV. That testing was done on the
