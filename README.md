@@ -11,7 +11,7 @@ list of names. No icon grid, no ads, no recommendation rows, no tracking.
 | ![Photo credits panel](docs/screenshots/photo-credits.jpg) | ![Music control](docs/screenshots/music.jpg)<br>![Wallpaper settings](docs/screenshots/settings-wallpaper.jpg) |
 | ![Wallpaper settings, continued: TV options](docs/screenshots/settings-tv.jpg) | |
 
-> **Status:** a personal hobby project, shared as is. It was built for and used daily on **one TV only**:
+> **Status:** a personal hobby project, shared as is. It was built for and tested on **one TV only**:
 > a Sony BRAVIA 4K (VH21 platform, India model) on Android 12 / Google TV. That testing was done on the
 > author's private build of the same code. This public copy (renamed package, fewer photos) compiles and is
 > signed, but **has not itself been installed on a TV yet**. It may work on other Android TVs (Android 8 or
