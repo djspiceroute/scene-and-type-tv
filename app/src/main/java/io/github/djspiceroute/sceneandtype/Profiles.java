@@ -63,7 +63,7 @@ final class Profiles {
 
     private static final String DEFAULTS = "{\n"
             + "  \"profiles\": [\n"
-            + "    {\"id\": \"dj\", \"name\": \"Profile 1\", \"colour\": \"#8B5CF6\"},\n"
+            + "    {\"id\": \"p1\", \"name\": \"Profile 1\", \"colour\": \"#8B5CF6\"},\n"
             + "    {\"id\": \"p2\", \"name\": \"Profile 2\", \"colour\": \"#3B82F6\"},\n"
             + "    {\"id\": \"guest\", \"name\": \"Guest\", \"colour\": \"#8A8F98\", \"guest\": true}\n"
             + "  ]\n"
@@ -167,6 +167,8 @@ final class Profiles {
     /** Takes the profile off the list and forgets what it collected. The last one cannot be removed. */
     static boolean remove(Context context, List<Profile> profiles, Profile profile) {
         if (profiles.size() <= 1 || !profiles.remove(profile)) return false;
+        // Its recently played pictures are files of their own: they go too.
+        Recents.clear(context, profile);
         prefs(context, profile).edit().clear().apply();
         save(context, profiles);
         return true;
@@ -213,7 +215,9 @@ final class Profiles {
         if (name.isEmpty()) name = "Profile";
         if (current.account == null) {
             for (Profile other : load(context)) {
-                if (!other.id.equals(current.id)) prefs(context, other).edit().clear().apply();
+                if (other.id.equals(current.id)) continue;
+                Recents.clear(context, other);
+                prefs(context, other).edit().clear().apply();
             }
             current.account = account;
             current.name = name;

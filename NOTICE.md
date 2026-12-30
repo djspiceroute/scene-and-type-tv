@@ -34,6 +34,13 @@ Some feature ideas came from other community launchers, including
 See [CREDITS.md](CREDITS.md). The photographs keep their own Creative Commons or public-domain terms and are
 not covered by this repository's MIT licence. The fonts are under the SIL Open Font License 1.1.
 
+## Material Symbols icons
+
+The icon drawings in `app/src/main/res/drawable/ic_*.xml` and `wx_*.xml` (top bar and weather) are
+[Material Symbols](https://github.com/google/material-design-icons) by Google, outlined style, converted to
+Android vector drawables. They are used under the Apache License 2.0; the full text is in
+`app/src/main/assets/material-symbols-licence.txt`, which is also packed into the app.
+
 ## Gradle wrapper
 
 `gradlew`, `gradlew.bat` and `gradle/wrapper/` are the standard Gradle wrapper, Apache License 2.0.

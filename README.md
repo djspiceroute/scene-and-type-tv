@@ -30,23 +30,25 @@
 </p>
 
 <p align="center">
-  <img src="docs/screenshots/home.jpg" alt="Home screen: a dune at sunrise, the clock, and the app list in thin type">
+  <img src="docs/screenshots/home.jpg" alt="Home screen: a hillside city at dusk, icons at the top left, the clock and weather at the top right, and the app list in thin type">
 </p>
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/home-city.jpg" alt="Top bar focused over a city at dusk"><br><sub>Any wallpaper, same layout</sub></td>
-    <td width="50%"><img src="docs/screenshots/festival.jpg" alt="A festival day: greeting and wallpaper change"><br><sub>Festival days change the greeting and the picture</sub></td>
+    <td width="50%"><img src="docs/screenshots/home-bright-photo.jpg" alt="The same layout on a bright photo of a dune, with dark text"><br><sub>Text and shade follow the photo: dark text on bright pictures</sub></td>
+    <td width="50%"><img src="docs/screenshots/settings-wallpaper.jpg" alt="Wallpaper settings"><br><sub>Wallpaper settings</sub></td>
   </tr>
   <tr>
-    <td><img src="docs/screenshots/photo-credits.jpg" alt="Photo credits panel"><br><sub>Every photo is credited in the app</sub></td>
+    <td><img src="docs/screenshots/settings-weather.jpg" alt="Weather and internet settings"><br><sub>Weather and internet settings</sub></td>
+    <td><img src="docs/screenshots/remote-guide.jpg" alt="Remote guide page"><br><sub>The Remote guide in Home settings</sub></td>
+  </tr>
+  <tr>
     <td><img src="docs/screenshots/music.jpg" alt="Music control"><br><sub>Music control for music apps</sub></td>
-  </tr>
-  <tr>
-    <td><img src="docs/screenshots/settings-wallpaper.jpg" alt="Wallpaper settings"><br><sub>Wallpaper settings</sub></td>
-    <td><img src="docs/screenshots/settings-tv.jpg" alt="TV settings"><br><sub>TV settings</sub></td>
+    <td><img src="docs/screenshots/top-bar.jpg" alt="Top bar with the Wi-Fi icon selected, showing the network name"><br><sub>Top bar: the selected icon shows its name</sub></td>
   </tr>
 </table>
+
+<sub>Screenshots are from the author's TV, version 0.2. The initial in the profile circle is blanked out.</sub>
 
 > **Status:** a personal hobby project, shared as is. It was built for and tested on **one TV only**:
 > a Sony BRAVIA 4K (VH21 platform, India model) on Android 12 / Google TV. That testing was done on the
@@ -57,36 +59,57 @@
 ## What it does
 
 - **Wallpaper first.** 30 photographs (landscapes, space, city skylines, festivals) and four drawn ones,
-  rotating every hour, 3 hours, 6 hours, daily or never. Each photo's credit is shown in the app.
+  rotating every hour, 3 hours, 6 hours, daily or never. Each photo's credit is shown in the app, and
+  *This photo* in settings names the one on screen.
 - **Type, not tiles.** Your apps are a list of names. Up and Down choose, OK opens, hold OK for a menu:
   move, hide, app info, uninstall, and whether the app shows under Recently played.
-- **Top bar.** Profile, Inputs (HDMI devices by name), Wi-Fi, TV settings, Home settings.
-- **Clock, date and weather** in one corner. Weather is optional and off by default.
+- **Top bar.** A profile circle and four icons: Inputs (HDMI devices by name), Wi-Fi, TV settings and
+  Home settings. The selected icon shows its name.
+- **Clock, date and weather** in one corner, with a weather icon that knows day from night. Three clock
+  sizes, an optional greeting, °C or °F. Weather is optional and off by default; the place is the TV's own
+  location, one of 20 listed cities, or any city you search for.
+- **Text that follows the photo.** The shade behind the text and the colour of the text are taken from the
+  picture, with dark text on the few bright photos.
+- **Idle screen.** After 1, 5 or 10 minutes without a key press (or never), the photo dims and only a large,
+  still clock, the date, the weather and the photo's credit remain. Nothing moves.
+- **Opening animation** when the TV is switched on or wakes with this screen in front: *Type in Motion*
+  (about 1.9 seconds, the default), *Scene Reveal* (0.85 seconds) or off. Any button skips it.
+- **Remote guide.** A page in Home settings listing what each button does.
 - **Recently played**, built on the TV itself from which apps you open and, if you allow it, what they report
   as playing.
 - **Music control** for music apps (Spotify, YouTube Music and similar): title, artist, play and pause, skip.
+- **Notification line** (a notification's title, shown briefly on Home). **Off by default** in this public
+  version; switch it on under Home settings > TV > Notifications on Home.
 - **Festival looks.** On festival days the greeting and wallpaper change. See
   [India-focused defaults](#india-focused-defaults).
-- **Profiles.** Up to six, each with its own app order, hidden apps and Recently played. A profile can be
-  given a name by hand or linked to a Google account on the TV (only to pick up a name and initial).
+- **Profiles.** Up to six, each with its own app order, hidden apps and Recently played. The first profile
+  needs nothing. **Each further profile has to be linked to a Google account that is already on the TV**,
+  chosen in Android's own account picker; the profile's name is typed by hand. The switcher only appears
+  once there are two profiles.
 - **Double-press Home** goes back to the last app. Can be switched off.
 - **Stays out of the way of the TV.** The app never registers as the TV's HOME app. The Home button is
   handled by a small accessibility helper that you switch on yourself and can switch off at any time.
 
 ## Privacy
 
-- No analytics, no accounts, no ads. Everything the app stores stays in its private storage on the TV.
-- **One** network request exists in the whole app: the weather, from [Open-Meteo](https://open-meteo.com/),
-  sent with a latitude and longitude rounded to two decimals (about a kilometre). It is made only after you
-  switch on *Internet features* in Home settings. All network code is in `Weather.java`.
+- No analytics, no accounts of its own, no ads. Everything the app stores stays in its private storage on
+  the TV, and Android backups are switched off for it.
+- **Two** kinds of network request exist in the whole app, both to [Open-Meteo](https://open-meteo.com/),
+  both only after you switch on *Internet features* in Home settings, and both in `Weather.java`:
+  1. **The weather**, sent with a latitude and longitude rounded to two decimals (about a kilometre).
+  2. **City search**, only when you use *Search for a city*: the name you type is sent, nothing else.
+- As with any web request, Open-Meteo's servers see the TV's public IP address.
+- **If you link a Google account to a profile**, the account's full address is saved in the app's private
+  file `files/profiles.json` on the TV, so the profile can be matched to the account later. It is never
+  sent anywhere and other apps cannot read it. Removing the profile removes it.
 
 ## Permissions, and why
 
 | Permission | Used for | When |
 |---|---|---|
-| `INTERNET` | The Open-Meteo weather request | Only after *Internet features* is switched on |
-| `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`, `ACCESS_WIFI_STATE` | The Wi-Fi network's name in the top bar (Android hides it without location) and the TV's position for weather | Only after *Location* is switched on; Android shows its own dialog |
-| Notification access (`MediaWatchService`) | Reading media sessions for Recently played titles and the music control; a notification's title and app for the notice line and the system-update chip | Only after you grant notification access. Nothing is stored beyond the Recently played list |
+| `INTERNET` | The two Open-Meteo requests (weather, city search) | Only after *Internet features* is switched on |
+| `ACCESS_COARSE_LOCATION`, `ACCESS_FINE_LOCATION`, `ACCESS_WIFI_STATE` | The Wi-Fi network's name in the top bar (Android hides it without location) and the TV's position for weather | Only after *Location* or *Use TV location* is switched on; Android shows its own dialog |
+| Notification access (`MediaWatchService`) | Reading media sessions for Recently played titles and the music control; a notification's title and app for the notification line (off by default) and the system-update chip | Only after you grant notification access. Nothing is stored beyond the Recently played list |
 | Accessibility service (`HomeKeyService`) | Answering the remote's Home button, and three Sony remote buttons (settings, YouTube, Prime Video) | Only after you switch the helper on. It reads nothing on screen |
 | `REQUEST_DELETE_PACKAGES` | Opening Android's own "uninstall this app?" screen from the hold-OK menu | When you choose Uninstall; you confirm on Android's screen |
 
@@ -102,10 +125,11 @@ This replaces what the Home button does on your TV. It is designed to be easy to
   Wi-Fi credentials. Removing system apps is not part of this project.
 - **Built-in safety net:** if Scene & Type fails to start twice in a row, the helper steps aside and the Home
   button opens the stock home screen again, until Scene & Type is opened from its tile and stays up.
-- **Not tested here:** this public copy on any TV (see Status above), the two `tools/home-button-*.sh`
-  scripts, TVs other than the one above, Android 13 and 14, non-Sony remotes' app buttons, a full
-  power-off and power-on with the helper enabled (sleep and wake is tested), and the two-failure safety net
-  outside of deliberate tests.
+- **Not tested here:** this public copy on any TV (see Status above); the two `tools/home-button-*.sh`
+  scripts on a real TV (they were only run against a stand-in for `adb`); TVs other than the one above;
+  Android 8 to 11, 13 and 14 (Android 8 is only the minimum the app declares); non-Sony remotes' app
+  buttons; and the two-failure safety net outside of deliberate tests.
+- **No screen-reader support.** The app has not been made to work with TalkBack, and its text sizes are fixed.
 
 ## Build
 
@@ -131,7 +155,9 @@ until you do the next step.
 ### Make it the home screen
 
 Either on the TV: **Settings > System > Accessibility > Scene & Type home button > On**. Or from the computer
-(the script is a dry run unless you add `--apply`, and changes only the accessibility-service list):
+(the script is a dry run unless you add `--apply`, and changes only the accessibility-service list; it
+stops without changing anything if it cannot read that list from the TV, so other accessibility services
+are not switched off by mistake):
 
 ```bash
 TV_HOST=<tv-ip>:5555 tools/home-button-on.sh           # shows what it would do
@@ -166,9 +192,15 @@ Nothing else on the TV was changed, so nothing else needs restoring.
 | Home | Up, Down | Move through the app list |
 | Home | OK | Open the app |
 | Home | Hold OK | The app's menu: move, hide, Recently played on or off, app info, uninstall |
-| Home | Back | Jump between the app list and the top bar |
-| Top bar | Left, Right, OK | Profile, Inputs, Wi-Fi, TV settings, Wallpaper (next picture), Home settings |
+| Home | Right | The music control while it is on screen; otherwise what you last played in that app |
+| Home | Back | Jump between the app list and the icons at the top |
+| Top bar | Left, Right, OK | Profile, Inputs, Wi-Fi, TV settings, Home settings |
+| Settings | Left, Right | Change a value. Back leaves the page |
+| Home | Play, Pause, Next, Previous (if the remote has them) | Control the music shown in the music control |
 | Anywhere | Home | Back to this screen. Twice quickly: back to the last app |
+
+The same list is in the app under Home settings > Remote guide. To change the wallpaper, use Home settings >
+Wallpaper > Change wallpaper now.
 
 ## India-focused defaults
 
@@ -178,9 +210,9 @@ them; each lives in one place:
 | What | Where |
 |---|---|
 | The festivals, their dates and their greetings (New Year, Lohri, Sankranti, Republic Day, Holi, Eid, Ugadi, Independence Day, Raksha Bandhan, Janmashtami, Ganesh Chaturthi, Navratri, Dussehra, Diwali, Guru Nanak Jayanti, Karnataka Rajyotsava, Christmas) | `app/src/main/java/io/github/djspiceroute/sceneandtype/Festivals.java` and `app/src/main/res/values/strings.xml` |
-| Dates of festivals that move each year | Listed by hand in `Festivals.java` for **2027 and 2028 only**. After that they need adding, or those festivals simply stop appearing |
+| Dates of festivals that move each year | Listed by hand in `Festivals.java` for **2027 to 2035**. 2027 to 2031 are from drikpanchang.com; 2032 to 2035 are from hindupad.com and are **not fully confirmed**, and Eid from 2032 is calculated and can be a day out. After 2035 those festivals simply stop appearing |
 | Festival photographs and drawn festival pictures | `Festivals.java`; drawn ones are generated by `python3 tools/gen_art.py festivals` |
-| The list of 20 weather cities (all Indian; the first is the default) | `Weather.java`. With *Location* on, the TV's own position is used instead |
+| The list of 20 weather cities (all Indian; the first is the default) | `Weather.java`. *Use TV location* or *Search for a city* (any city in the world) replaces it |
 | Greetings and all other text (English only) | `app/src/main/res/values/strings.xml` |
 
 Festival looks can be switched off altogether in Home settings > Wallpaper.
@@ -203,6 +235,8 @@ The drawn wallpapers, icon and banner are generated: `python3 tools/gen_art.py` 
   [NOTICE.md](NOTICE.md).
 - Photographs: Wikimedia Commons contributors and NASA/ESA, each under its own Creative Commons licence or in
   the public domain. **They are not MIT.** See [CREDITS.md](CREDITS.md).
+- Icons in the top bar and the weather line: [Material Symbols](https://fonts.google.com/icons) by Google,
+  Apache License 2.0.
 - Fonts: Outfit and Barlow Condensed, SIL Open Font License 1.1.
 
 This is an independent project, not affiliated with Sony, Google or any app shown in the screenshots.

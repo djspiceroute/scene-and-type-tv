@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Scene &amp; Type</string>
-    <string name="hint">Up and Down choose. OK opens. Hold OK for options.</string>
     <string name="inputs">Inputs</string>
     <string name="wifi">Wi-Fi</string>
     <string name="settings">TV settings</string>
@@ -138,10 +137,68 @@
     <string name="opt_credits">Photo credits</string>
     <string-array name="option_groups">
         <item>Wallpaper</item>
+        <item>Clock</item>
         <item>Weather and internet</item>
         <item>Profile</item>
         <item>TV</item>
+        <item>Remote guide</item>
     </string-array>
+    <string-array name="clock_sizes">
+        <item>Compact</item>
+        <item>Original</item>
+        <item>Large</item>
+    </string-array>
+    <string-array name="idle_names">
+        <item>Off</item>
+        <item>After 1 minute</item>
+        <item>After 5 minutes</item>
+        <item>After 10 minutes</item>
+    </string-array>
+    <string name="sum_greeting_on">greeting on</string>
+    <string name="sum_greeting_off">greeting off</string>
+    <string name="sum_internet_off">Internet features off</string>
+    <string name="row_photo">This photo</string>
+    <string name="row_clock_size">Clock size</string>
+    <string name="row_greeting">Greeting</string>
+    <string name="row_idle">Idle screen</string>
+    <string name="row_weather">Weather</string>
+    <string name="row_units">Units</string>
+    <string name="row_tv_location">Use TV location</string>
+    <string name="row_city_search">Search for a city</string>
+    <string name="help_clock">Left and Right change the size. The clock above changes as you pick.</string>
+    <string name="help_weather">Left and Right switch between °C and °F. Choosing a place turns Use TV location off.</string>
+    <string name="help_place">Typed with the TV keyboard. Needs Internet features on. Only the name you type is sent.</string>
+    <string name="help_guide">Back closes this page.</string>
+    <string name="city_title">City to show the weather for</string>
+    <string name="city_search">Search</string>
+    <string name="city_searching">Searching…</string>
+    <string name="city_failed">The search did not get through. Try again.</string>
+    <string name="city_none">Nothing found for “%1$s”.</string>
+    <string name="city_needs_internet">Switch Internet features on to search.</string>
+    <string name="city_now">Now showing</string>
+    <string name="photo_shown_as">Shown as</string>
+    <string name="photo_by">Photo by</string>
+    <string name="photo_licence">Licence</string>
+    <string name="photo_from">From</string>
+    <string name="photo_drawn">Drawn for Scene &amp; Type</string>
+    <string name="photo_by_unknown">Not named</string>
+    <string name="licence_of">%1$s licence</string>
+    <string name="idle_credit">%1$s · Photo: %2$s · %3$s</string>
+    <string name="guide_updown">Up and Down</string>
+    <string name="guide_updown_does">Choose an app</string>
+    <string name="guide_ok">OK</string>
+    <string name="guide_ok_does">Open it</string>
+    <string name="guide_hold">Hold OK</string>
+    <string name="guide_hold_does">Options for that app: move, hide, app info, uninstall</string>
+    <string name="guide_right">Right</string>
+    <string name="guide_right_does">Music control while it is on screen. Otherwise what you last played in that app</string>
+    <string name="guide_back">Back</string>
+    <string name="guide_back_does">Go to the icons at the top, and back to the apps</string>
+    <string name="guide_leftright">Left and Right</string>
+    <string name="guide_leftright_does">Move along the icons at the top. Change a value in settings</string>
+    <string name="guide_home">Home twice</string>
+    <string name="guide_home_does">Jump to the last app</string>
+    <string name="guide_home_off">Off now. Switch it on under TV</string>
     <string name="sum_festivals">festival looks %1$s</string>
     <string name="sum_no_name">No name</string>
     <string name="sum_linked">Google account linked</string>
@@ -163,6 +220,15 @@
     <string name="row_notices">Notifications on Home</string>
     <string name="row_music">Music control</string>
     <string name="row_space">Free space</string>
+    <string name="row_intro">Opening animation</string>
+    <string name="row_intro_note">Plays when the TV is switched on. Any button skips it</string>
+    <string name="row_intro_play">Play the opening now</string>
+    <string name="intro_is_off">The opening animation is off</string>
+    <string-array name="intro_names">
+        <item>Type in Motion</item>
+        <item>Scene Reveal</item>
+        <item>Off</item>
+    </string-array>
     <string name="row_space_note">Memory %1$s</string>
     <string name="gb_free">%1$.1f GB free</string>
     <string name="gb_of">%1$.1f of %2$.1f GB free</string>
@@ -208,6 +274,7 @@
         <item>Festival of colours · Azimronnie · CC BY-SA 4.0</item>
         <item>Lohri bonfire · Satish Krishnamurthy · CC BY 2.0</item>
         <item>Vidhana Soudha at night · Sai23ganesh · CC BY-SA 4.0</item>
+        <item>Icons: Material Symbols · Google · Apache License 2.0</item>
     </string-array>
     <string name="account_link">Link a Google account</string>
     <string name="account_unlink">Unlink %1$s</string>

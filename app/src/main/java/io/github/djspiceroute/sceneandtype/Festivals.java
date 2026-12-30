@@ -10,9 +10,17 @@ import java.util.List;
 /**
  * Festival looks: on a festival's days the home shows that festival's wallpaper, greeting and day tint.
  *
- * Fixed-date festivals repeat every year. Movable ones are listed for 2027 and 2028 (New Delhi dates from
- * drikpanchang.com, read on 26 December 2026); after 2028 they simply stop showing until the table is extended.
- * Eid al-Fitr depends on the sighting of the moon and can fall a day either side of the date here.
+ * Fixed-date festivals repeat every year. Movable ones are listed for 2027 to 2035; after 2035 they simply stop
+ * showing until the table is extended. Where the dates come from:
+ *
+ * 2027 to 2031: New Delhi dates from drikpanchang.com's Indian calendar, read on 30 December 2026.
+ * 2032 to 2035: that calendar stops at 2031, so these are from hindupad.com's yearly festival lists, read on
+ * the same day. Its 2030 list agrees with drikpanchang.com on every festival here, and its Diwali dates agree
+ * with a second list, but each of these dates should be checked again against a panchang nearer the time. Lohri
+ * is taken as the day before Makar Sankranti and Guru Nanak Jayanti as Kartik Purnima, as in the earlier years.
+ *
+ * Eid al-Fitr depends on the sighting of the moon and can fall a day either side of the date here. From 2032
+ * its dates are calculated ones, not confirmed by any calendar for India.
  */
 final class Festivals {
     static final class Festival {
@@ -58,21 +66,58 @@ final class Festivals {
 
     /** One year only: key, first day and last day as year * 10000 + month * 100 + day. */
     private static final Object[][] MOVABLE = {
-            {"lohri", 20270114, 20270114}, {"lohri", 20280114, 20280114},
-            {"sankranti", 20270115, 20270115}, {"sankranti", 20280115, 20280115},
+            {"lohri", 20270114, 20270114}, {"lohri", 20280114, 20280114}, {"lohri", 20290113, 20290113},
+            {"lohri", 20300113, 20300113}, {"lohri", 20310114, 20310114}, {"lohri", 20320114, 20320114},
+            {"lohri", 20330113, 20330113}, {"lohri", 20340113, 20340113}, {"lohri", 20350114, 20350114},
+            {"sankranti", 20270115, 20270115}, {"sankranti", 20280115, 20280115}, {"sankranti", 20290114, 20290114},
+            {"sankranti", 20300114, 20300114}, {"sankranti", 20310115, 20310115}, {"sankranti", 20320115, 20320115},
+            {"sankranti", 20330114, 20330114}, {"sankranti", 20340114, 20340114}, {"sankranti", 20350115, 20350115},
             // Holi with the evening before it (Holika Dahan).
-            {"holi", 20270321, 20270322}, {"holi", 20280310, 20280311},
-            // Approximate: set by the sighting of the moon.
-            {"eid", 20270310, 20270310}, {"eid", 20280227, 20280227},
-            {"ugadi", 20270407, 20270407}, {"ugadi", 20280327, 20280327},
-            {"rakhi", 20270817, 20270817}, {"rakhi", 20280805, 20280805},
+            {"holi", 20270321, 20270322}, {"holi", 20280310, 20280311}, {"holi", 20290228, 20290301},
+            {"holi", 20300319, 20300320}, {"holi", 20310308, 20310309}, {"holi", 20320326, 20320327},
+            {"holi", 20330315, 20330316}, {"holi", 20340304, 20340305}, {"holi", 20350323, 20350324},
+            // Approximate: set by the sighting of the moon. Calculated, not confirmed, from 2032; it falls twice
+            // in 2033.
+            {"eid", 20270310, 20270310}, {"eid", 20280227, 20280227}, {"eid", 20290215, 20290215},
+            {"eid", 20300205, 20300205}, {"eid", 20310125, 20310125}, {"eid", 20320114, 20320114},
+            {"eid", 20330103, 20330103}, {"eid", 20331223, 20331223}, {"eid", 20341212, 20341212},
+            {"eid", 20351202, 20351202},
+            {"ugadi", 20270407, 20270407}, {"ugadi", 20280327, 20280327}, {"ugadi", 20290414, 20290414},
+            {"ugadi", 20300403, 20300403}, {"ugadi", 20310324, 20310324}, {"ugadi", 20320410, 20320410},
+            {"ugadi", 20330331, 20330331}, {"ugadi", 20340321, 20340321}, {"ugadi", 20350409, 20350409},
+            {"rakhi", 20270817, 20270817}, {"rakhi", 20280805, 20280805}, {"rakhi", 20290823, 20290823},
+            {"rakhi", 20300813, 20300813}, {"rakhi", 20310802, 20310802}, {"rakhi", 20320820, 20320820},
+            {"rakhi", 20330810, 20330810}, {"rakhi", 20340829, 20340829}, {"rakhi", 20350818, 20350818},
             {"janmashtami", 20270825, 20270825}, {"janmashtami", 20280813, 20280813},
-            {"ganesh", 20270904, 20270904}, {"ganesh", 20280823, 20280823},
-            {"dussehra", 20271009, 20271009}, {"dussehra", 20280927, 20280927},
+            {"janmashtami", 20290901, 20290901}, {"janmashtami", 20300821, 20300821},
+            {"janmashtami", 20310809, 20310809}, {"janmashtami", 20320828, 20320828},
+            {"janmashtami", 20330817, 20330817}, {"janmashtami", 20340905, 20340905},
+            {"janmashtami", 20350826, 20350826},
+            {"ganesh", 20270904, 20270904}, {"ganesh", 20280823, 20280823}, {"ganesh", 20290911, 20290911},
+            {"ganesh", 20300901, 20300901}, {"ganesh", 20310920, 20310920}, {"ganesh", 20320908, 20320908},
+            {"ganesh", 20330828, 20330828}, {"ganesh", 20340916, 20340916}, {"ganesh", 20350905, 20350905},
+            {"dussehra", 20271009, 20271009}, {"dussehra", 20280927, 20280927}, {"dussehra", 20291016, 20291016},
+            {"dussehra", 20301006, 20301006}, {"dussehra", 20311025, 20311025}, {"dussehra", 20321014, 20321014},
+            {"dussehra", 20331003, 20331003}, {"dussehra", 20341022, 20341022}, {"dussehra", 20351011, 20351011},
             // Diwali's main day; the look runs two days either side (Dhanteras to Bhai Dooj), see look().
-            {"diwali", 20271029, 20271029}, {"diwali", 20281017, 20281017},
-            {"gurpurab", 20271114, 20271114}, {"gurpurab", 20281102, 20281102},
+            {"diwali", 20271029, 20271029}, {"diwali", 20281017, 20281017}, {"diwali", 20291105, 20291105},
+            {"diwali", 20301026, 20301026}, {"diwali", 20311114, 20311114}, {"diwali", 20321102, 20321102},
+            {"diwali", 20331022, 20331022}, {"diwali", 20341110, 20341110}, {"diwali", 20351030, 20351030},
+            {"gurpurab", 20271114, 20271114}, {"gurpurab", 20281102, 20281102}, {"gurpurab", 20291121, 20291121},
+            {"gurpurab", 20301110, 20301110}, {"gurpurab", 20311128, 20311128}, {"gurpurab", 20321117, 20321117},
+            {"gurpurab", 20331106, 20331106}, {"gurpurab", 20341125, 20341125}, {"gurpurab", 20351115, 20351115},
     };
+
+    /** Dussehra in the given year, or in the nearest year the table has. */
+    private static Calendar dussehra(int year) {
+        int best = 0;
+        for (Object[] row : MOVABLE) {
+            if (!row[0].equals("dussehra")) continue;
+            int ymd = (Integer) row[1];
+            if (best == 0 || Math.abs(ymd / 10000 - year) < Math.abs(best / 10000 - year)) best = ymd;
+        }
+        return date(best);
+    }
 
     private Festivals() {
     }
@@ -128,6 +173,15 @@ final class Festivals {
         }
     }
 
+    /** The credit line of a festival photograph, whichever festival and day shows it; 0 when it is not one. */
+    static int creditOf(int picture) {
+        int[][][] every = {DIWALI, NEW_YEAR, NAVRATRI, CHRISTMAS, HOLI, rows("lohri"), rows("rajyotsava")};
+        for (int[][] rows : every) {
+            for (int[] row : rows) if (row[0] == picture) return row[1];
+        }
+        return 0;
+    }
+
     private static final String[] DIWALI_DAYS = {"Dhanteras", "Choti Diwali", "Diwali", "Govardhan Puja", "Bhai Dooj"};
 
     /**
@@ -150,6 +204,7 @@ final class Festivals {
 
     /** Rows of {photograph, credit}; a festival's variant picks one, wrapping round. */
     private static final int[][] DIWALI = {{R.drawable.photo_21, R.string.credit_diwali}, {R.drawable.photo_22, R.string.credit_diwali_2}};
+    /** In turn across New Year's Eve and New Year's Day, wrapping round. */
     private static final int[][] NEW_YEAR = {{R.drawable.photo_29, R.string.credit_new_year_3}, {R.drawable.photo_23, R.string.credit_new_year},
             {R.drawable.photo_24, R.string.credit_new_year_2}};
     private static final int[][] NAVRATRI = {{R.drawable.photo_27, R.string.credit_navratri}};
@@ -243,20 +298,24 @@ final class Festivals {
         return null;
     }
 
-    /** Every look in calendar order, for "Preview festival". Navratri's colours are shown as they fall in 2027. */
+    /**
+     * Every look in calendar order, for "Preview festival". Navratri's colours are shown as they fall this year,
+     * or in the nearest year the table has.
+     */
     static List<Look> previews(Context context) {
         List<Look> all = new ArrayList<>();
         for (Festival f : ALL) {
             if (f.key.equals("diwali")) {
                 for (int day = 0; day < 5; day++) all.add(diwali(context, day));
             } else if (f.key.equals("dussehra")) {
-                Calendar first = date(20271009);
+                Calendar first = dussehra(Calendar.getInstance().get(Calendar.YEAR));
                 first.add(Calendar.DAY_OF_MONTH, -9);
                 for (int night = 1; night <= 9; night++) all.add(navratri(context, night, first));
                 all.add(photo(context, plain(context, f), f.key, 0));
             } else {
-                int count = f.key.equals("new_year") ? 4 : f.key.equals("ganesh") || f.key.equals("christmas") ? 3
-                        : f.key.equals("republic") || f.key.equals("holi") ? 2 : 1;
+                // One preview for each photograph the festival has.
+                int[][] rows = rows(f.key);
+                int count = rows != null ? rows.length : 1;
                 for (int v = 0; v < count; v++) {
                     Look look = photo(context, plain(context, f), f.key, v);
                     if (v > 0) {

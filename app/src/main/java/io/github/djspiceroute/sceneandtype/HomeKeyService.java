@@ -40,8 +40,37 @@ public class HomeKeyService extends AccessibilityService {
     /** Three buttons on the Sony remote this was built with, by scancode: settings, YouTube, Prime Video. */
     private static final int SCAN_SETTINGS = 646, SCAN_YOUTUBE = 485, SCAN_PRIME = 490;
 
-    /** The stock launcher's home activities, by class name. */
+    /** The stock launcher's home activities, by class name. Filled by {@link #stockHome()}. */
     private final Set<String> stockHome = new HashSet<>();
+
+    /**
+     * Looked up when first needed, and again for as long as nothing was found. This helper is started before
+     * the TV has unlocked its storage after a cold start, and a lookup made at that moment finds nothing.
+     */
+    private Set<String> stockHome() {
+        if (stockHome.isEmpty()) {
+            try {
+                Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(STOCK);
+                int both = android.content.pm.PackageManager.MATCH_DIRECT_BOOT_AWARE
+                        | android.content.pm.PackageManager.MATCH_DIRECT_BOOT_UNAWARE;
+                for (ResolveInfo info : getPackageManager().queryIntentActivities(home, both)) {
+                    if (info.activityInfo != null) stockHome.add(info.activityInfo.name);
+                }
+            } catch (RuntimeException ignored) {
+            }
+        }
+        return stockHome;
+    }
+
+    /** Scene & Type's own storage cannot be read or written until the TV has unlocked it after a cold start. */
+    private boolean unlocked() {
+        try {
+            android.os.UserManager um = (android.os.UserManager) getSystemService(USER_SERVICE);
+            return um == null || um.isUserUnlocked();
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
 
     /** MainActivity.onCreate: one more start that has not yet been seen to work. */
     static void starting(Context context) {
@@ -57,9 +86,27 @@ public class HomeKeyService extends AccessibilityService {
     @Override
     protected void onServiceConnected() {
         super.onServiceConnected();
-        Intent home = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(STOCK);
-        for (ResolveInfo info : getPackageManager().queryIntentActivities(home, 0)) {
-            if (info.activityInfo != null) stockHome.add(info.activityInfo.name);
+        stockHome();
+        if (!unlocked()) {
+            // The TV is starting: use the wait for unlock to read the wallpaper and fonts ahead.
+            Warm.start(this);
+            // A cold start: open Scene & Type the moment the TV unlocks its storage, without waiting for the stock
+            // home screen to finish drawing first. The stock screen is still sent here when it arrives.
+            try {
+                registerReceiver(new android.content.BroadcastReceiver() {
+                    @Override
+                    public void onReceive(Context context, Intent intent) {
+                        try {
+                            unregisterReceiver(this);
+                        } catch (RuntimeException ignored) {
+                        }
+                        stockHome.clear();
+                        stockHome();
+                        if (!steppedAside()) open(new Intent(HomeKeyService.this, MainActivity.class));
+                    }
+                }, new android.content.IntentFilter(Intent.ACTION_USER_UNLOCKED));
+            } catch (RuntimeException ignored) {
+            }
         }
     }
 
@@ -71,7 +118,7 @@ public class HomeKeyService extends AccessibilityService {
             if (steppedAside()) return false;
             if (released) {
                 long now = event.getEventTime();
-                boolean second = homeAt > 0 && now - homeAt <= DOUBLE_MS && doublePress(this);
+                boolean second = homeAt > 0 && now - homeAt <= DOUBLE_MS && doublePressOn();
                 // The first press always opens Home at once. A second one close behind goes back to the last app.
                 homeAt = second ? 0 : now;
                 if (!second || !openLastApp()) openHome();
@@ -95,18 +142,27 @@ public class HomeKeyService extends AccessibilityService {
     public void onAccessibilityEvent(AccessibilityEvent event) {
         if (event.getEventType() != AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) return;
         CharSequence pkg = event.getPackageName(), cls = event.getClassName();
-        if (pkg != null) remember(pkg.toString());
-        if (pkg != null && cls != null && STOCK.contentEquals(pkg) && stockHome.contains(cls.toString())
-                && !steppedAside()) openHome();
+        if (pkg == null || !unlocked()) return;
+        remember(pkg.toString());
+        if (cls != null && STOCK.contentEquals(pkg) && stockHome().contains(cls.toString())
+                && !steppedAside()) open(new Intent(this, MainActivity.class));
     }
 
     @Override
     public void onInterrupt() {
     }
 
-    /** Scene & Type failed to come up twice in a row and has not been seen working since. */
+    /**
+     * Scene & Type failed to come up twice in a row and has not been seen working since. Also while the TV's storage is
+     * still locked after a cold start, or cannot be read: Scene & Type cannot run then, so the stock home screen stands in.
+     */
     private boolean steppedAside() {
-        return getSharedPreferences(PREFS, MODE_PRIVATE).getInt(STARTS, 0) >= 2;
+        if (!unlocked()) return true;
+        try {
+            return getSharedPreferences(PREFS, MODE_PRIVATE).getInt(STARTS, 0) >= 2;
+        } catch (RuntimeException e) {
+            return true;
+        }
     }
 
     /** Two Home presses this close together count as a double press. */
@@ -119,6 +175,14 @@ public class HomeKeyService extends AccessibilityService {
             "com.google.android.permissioncontroller", "com.google.android.gms", "com.sony.dtv.configsettings"));
     private long homeAt;
     private String lastApp;
+
+    private boolean doublePressOn() {
+        try {
+            return doublePress(this);
+        } catch (RuntimeException e) {
+            return false;
+        }
+    }
 
     static boolean doublePress(Context context) {
         return context.getSharedPreferences(PREFS, MODE_PRIVATE).getBoolean(DOUBLE, true);
@@ -133,7 +197,11 @@ public class HomeKeyService extends AccessibilityService {
         if (pkg.equals(lastApp) || pkg.equals(getPackageName()) || NOT_APPS.contains(pkg)) return;
         if (launchOf(pkg) == null) return;
         lastApp = pkg;
-        getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(LAST_APP, pkg).apply();
+        try {
+            getSharedPreferences(PREFS, MODE_PRIVATE).edit().putString(LAST_APP, pkg).apply();
+        } catch (RuntimeException e) {
+            return;
+        }
         // However it was opened (a remote button, another app), it counts as recently played. Stays on the TV.
         new Thread(() -> Recents.record(getApplicationContext(), pkg, null, null), "recents").start();
     }
@@ -149,14 +217,21 @@ public class HomeKeyService extends AccessibilityService {
 
     /** False when there is no last app, or it is gone: the caller then stays on Home. */
     private boolean openLastApp() {
-        String pkg = lastApp != null ? lastApp : getSharedPreferences(PREFS, MODE_PRIVATE).getString(LAST_APP, null);
+        String pkg = lastApp;
+        try {
+            if (pkg == null) pkg = getSharedPreferences(PREFS, MODE_PRIVATE).getString(LAST_APP, null);
+        } catch (RuntimeException e) {
+            return false;
+        }
         if (pkg == null) return false;
         Intent launch = launchOf(pkg);
         return launch != null && open(launch);
     }
 
+    /** Opens Scene & Type. If Android refuses, the stock home screen is opened in its place, so Home never does nothing. */
     private void openHome() {
-        open(new Intent(this, MainActivity.class));
+        if (open(new Intent(this, MainActivity.class))) return;
+        open(new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME).setPackage(STOCK));
     }
 
     /** An app button: consumed only when the app is there to open, so a missing app leaves the key to the TV. */

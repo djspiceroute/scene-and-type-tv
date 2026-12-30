@@ -47,3 +47,7 @@ The four "Ridgelines" wallpapers (`wall_*.jpg`), the 16 festival pictures (`fest
 
 - **Outfit**, Copyright 2021 The Outfit Project Authors, SIL Open Font License 1.1. See `FONT-LICENSE-OFL.txt`.
 - **Barlow Condensed**, Copyright 2017 The Barlow Project Authors, SIL Open Font License 1.1. See `FONT-LICENSE-BARLOW-OFL.txt`.
+
+## Icons
+
+The top-bar and weather icons are **Material Symbols** by Google, Apache License 2.0. See `NOTICE.md` and `app/src/main/assets/material-symbols-licence.txt`.

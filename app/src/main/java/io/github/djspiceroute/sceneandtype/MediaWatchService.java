@@ -71,7 +71,13 @@ public final class MediaWatchService extends NotificationListenerService
         if (r != null) r.run();
     }
 
-    /** Prefers the music app that is playing; failing that one that is paused. */
+    /**
+     * Music apps seen playing since this service started. A paused session counts only for these: some apps
+     * (Spotify, woken by the TV's Cast service at startup) report "paused" with an old track nobody was playing.
+     */
+    private final Set<String> played = new HashSet<>();
+
+    /** Prefers the music app that is playing; failing that one that was playing and is paused. */
     private void pickMusic() {
         MediaController playing = null, paused = null;
         for (MediaController c : controllers.values()) {
@@ -80,7 +86,8 @@ public final class MediaWatchService extends NotificationListenerService
             if (pkg == null || state == null || !MUSIC_APPS.contains(pkg)) continue;
             if (state.getState() == PlaybackState.STATE_PLAYING || state.getState() == PlaybackState.STATE_BUFFERING) {
                 playing = c;
-            } else if (state.getState() == PlaybackState.STATE_PAUSED) {
+                played.add(pkg);
+            } else if (state.getState() == PlaybackState.STATE_PAUSED && played.contains(pkg)) {
                 paused = c;
             }
         }
@@ -102,7 +109,8 @@ public final class MediaWatchService extends NotificationListenerService
         if (title == null || title.toString().trim().isEmpty()) return;
         if ((n.flags & (android.app.Notification.FLAG_ONGOING_EVENT | android.app.Notification.FLAG_FOREGROUND_SERVICE
                 | android.app.Notification.FLAG_GROUP_SUMMARY)) != 0 || !sbn.isClearable()) return;
-        if (QUIET_APPS.contains(pkg) || MUSIC_APPS.contains(pkg) || pkg.equals(getPackageName()) || pkg.equals("com.gathin.tvhome")) return;
+        if (QUIET_APPS.contains(pkg) || MUSIC_APPS.contains(pkg) || pkg.equals(getPackageName())
+                || pkg.startsWith("com.gathin.tvhome")) return;
         String category = n.category;
         if (android.app.Notification.CATEGORY_PROMO.equals(category)
                 || android.app.Notification.CATEGORY_RECOMMENDATION.equals(category)

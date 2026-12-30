@@ -66,7 +66,7 @@ final class Recents {
         Profiles.Profile profile = Profiles.active(context, Profiles.load(context));
         if (profile.guest || pkg.equals(context.getPackageName())) return;
         // Home screens and the TV's own input viewer are not something one "recently played".
-        if (pkg.equals("com.gathin.tvhome") || pkg.equals("com.sony.dtv.tvx")
+        if (pkg.startsWith("com.gathin.tvhome") || pkg.equals("com.sony.dtv.tvx")
                 || pkg.equals("com.google.android.apps.tv.launcherx") || pkg.equals("com.google.android.tvlauncher")) {
             return;
         }
